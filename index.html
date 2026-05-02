@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botla Vali - Full Stack Developer | 🚀 Portfolio</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --primary-glow: linear-gradient(135deg, #6366f1, #8b5cf6);
+            --secondary-glow: linear-gradient(135deg, #06b6d4, #3b82f6);
+            --dark-gradient: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #334155;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background: #0f0f23;
+        }
+
+        /* ========================================
+           ULTRA MODERN NAVBAR WITH GLASSMORPHISM
+        ======================================== */
+        .navbar {
+            background: rgba(15, 15, 35, 0.95) !important;
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 1.2rem 0;
+        }
+
+        .navbar.scrolled {
+            padding: 0.8rem 0;
+            background: rgba(15, 15, 35, 0.98) !important;
+            box-shadow: 0 4px 20px rgba(31, 38, 135, 0.5);
+        }
+
+        .navbar-brand {
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            font-size: 2rem;
+            background: var(--primary-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+            position: relative;
+        }
+
+        .navbar-brand::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary-glow);
+            border-radius: 2px;
+            transition: width 0.4s ease;
+        }
+
+        .navbar-brand:hover::after {
+            width: 100%;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8) !important;
+            position: relative;
+            padding: 0.5rem 1rem !important;
+            margin: 0 0.5rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            color: #fff !important;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        /* ========================================
+           HERO SECTION - CYBERPUNK STYLE
+        ======================================== */
+        .hero {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%),
+                var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 5.5rem;
+            font-weight: 900;
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(45deg, #fff 0%, #f0f9ff 30%, #e0f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            position: relative;
+            text-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-content h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+            border-radius: 2px;
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+
+            0%,
+            100% {
+                transform: scaleX(0);
+            }
+
+            50% {
+                transform: scaleX(1);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        /* GLASSMORPHISM BUTTONS */
+        .btn-neon {
+            position: relative;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-primary-neon {
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            color: #fff;
+            box-shadow:
+                0 8px 32px rgba(99, 102, 241, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary-neon:hover {
+            background: var(--primary-glow);
+            border-color: transparent;
+            transform: translateY(-8px) scale(1.05);
+            box-shadow:
+                0 20px 40px rgba(99, 102, 241, 0.6),
+                0 0 60px rgba(99, 102, 241, 0.4);
+            color: #fff;
+        }
+
+        .btn-secondary-neon {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid var(--glass-border);
+            color: #fff;
+        }
+
+        .btn-secondary-neon:hover {
+            background: var(--secondary-glow);
+            transform: translateY(-8px) scale(1.05);
+            box-shadow:
+                0 20px 40px rgba(6, 182, 212, 0.6),
+                0 0 60px rgba(6, 182, 212, 0.4);
+        }
+
+        /* ========================================
+           3D GLASS PROFILE CARD
+        ======================================== */
+        .profile-container {
+            perspective: 1200px;
+            height: 500px;
+        }
+
+        .profile-card-3d {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform-style: preserve-3d;
+        }
+
+        .profile-container:hover .profile-card-3d {
+            transform: rotateY(15deg) rotateX(10deg) rotateZ(3deg);
+        }
+
+        .profile-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 30px;
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow:
+                0 25px 45px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .profile-img-3d {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid rgba(255, 255, 255, 0.3);
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                inset 0 2px 0 rgba(255, 255, 255, 0.5);
+            margin: 0 auto 2rem;
+            display: block;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 10px 20px rgba(99, 102, 241, 0.4));
+        }
+
+        .profile-container:hover .profile-img-3d {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* ========================================
+           SECTION TITLES WITH GLOW
+        ======================================== */
+        .section-title {
+            font-size: 4rem;
+            font-weight: 900;
+            font-family: 'Orbitron', monospace;
+            background: var(--primary-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            margin-bottom: 4rem;
+            text-shadow: 0 0 40px rgba(99, 102, 241, 0.5);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 6px;
+            background: var(--primary-glow);
+            border-radius: 3px;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.6);
+        }
+
+        /* ========================================
+           3D PROJECT CARDS WITH GLASSMORPHISM
+        ======================================== */
+        .projects-grid {
+            perspective: 1000px;
+        }
+
+        .project-card-3d {
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-card-3d:hover {
+            transform: translateY(-25px) rotateX(8deg) rotateY(8deg) scale(1.02);
+            box-shadow:
+                0 40px 80px rgba(0, 0, 0, 0.4),
+                0 0 60px rgba(99, 102, 241, 0.4);
+        }
+
+        .project-img-3d {
+            height: 250px;
+            object-fit: cover;
+            transition: all 0.6s ease;
+            filter: brightness(1.1) contrast(1.2);
+        }
+
+        .project-card-3d:hover .project-img-3d {
+            transform: scale(1.15) rotate(2deg);
+            filter: brightness(1.3) contrast(1.3);
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.9), rgba(139, 92, 246, 0.9));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-card-3d:hover .project-overlay {
+            opacity: 1;
+        }
+
+        /* ========================================
+           SKILLS - NEON GLOW CARDS
+        ======================================== */
+        .skill-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .skill-card:hover::before {
+            left: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            background: rgba(99, 102, 241, 0.15);
+            box-shadow:
+                0 25px 50px rgba(99, 102, 241, 0.4),
+                0 0 40px rgba(99, 102, 241, 0.3);
+        }
+
+        .skill-icon {
+            font-size: 4rem;
+            background: var(--primary-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.5));
+        }
+
+        /* ========================================
+           CONTACT - GLASS CARDS
+        ======================================== */
+        .contact-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+
+            display: flex;
+            /* ✅ FIX */
+            flex-direction: column;
+            /* ✅ FIX */
+            justify-content: space-between;
+            /* ✅ NOW WORKS */
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+
+            .section-title {
+                font-size: 2.8rem;
+            }
+
+            .profile-container {
+                height: 400px;
+            }
+        }
+
+        /* ===== ULTRA 3D CARD EFFECT ===== */
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .card-3d:hover {
+            transform: rotateX(8deg) rotateY(8deg) scale(1.05);
+            box-shadow:
+                0 30px 60px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        .btn-glass:hover {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.6);
+        }
+
+        /* Glow border animation */
+        .card-3d::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(45deg, #6366f1, #8b5cf6, #06b6d4);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .card-3d:hover::before {
+            opacity: 1;
+        }
+
+        /* SCROLL INDICATOR */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: var(--primary-glow);
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+
+        /* Floating animation */
+        @keyframes float3d {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .profile-card-3d {
+            animation: float3d 6s ease-in-out infinite;
+        }
+
+        /* Neon glow hover */
+        .project-card-3d:hover {
+            box-shadow:
+                0 0 20px #6366f1,
+                0 0 40px #8b5cf6,
+                0 0 80px #6366f1;
+        }
+
+        /* PROFILE CONTAINER */
+        .profile-container {
+            width: 350px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 3D CARD */
+        .profile-card-3d {
+            width: 100%;
+            max-width: 350px;
+            height: 100%;
+            position: relative;
+            transition: transform 0.6s ease;
+            transform-style: preserve-3d;
+        }
+
+        /* HOVER 3D EFFECT */
+        .profile-container:hover .profile-card-3d {
+            transform: rotateY(10deg) rotateX(8deg);
+        }
+
+        /* GLASS CARD */
+        .profile-face {
+            width: 100%;
+            height: 100%;
+            border-radius: 25px;
+            padding: 2rem;
+            text-align: center;
+
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        /* PROFILE IMAGE */
+        .profile-img-3d {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+
+            border: 5px solid rgba(255, 255, 255, 0.3);
+
+            transition: 0.4s;
+        }
+
+        /* IMAGE HOVER */
+        .profile-container:hover .profile-img-3d {
+            transform: scale(1.08);
+        }
+
+        /* BUTTON FIX */
+        .profile-face .btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .profile-face:hover {
+            box-shadow:
+                0 0 20px #6366f1,
+                0 0 40px #8b5cf6;
+        }
+
+        /* ===== 3D UPGRADE ===== */
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .card-3d:hover {
+            transform: rotateX(8deg) rotateY(8deg) scale(1.05);
+            box-shadow:
+                0 30px 60px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(99, 102, 241, 0.5);
+        }
+
+        /* Floating animation */
+        @keyframes floatSmooth {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .float-3d {
+            animation: floatSmooth 5s ease-in-out infinite;
+        }
+
+        /* Icon animation */
+        .contact-card:hover .contact-icon i {
+            transform: scale(1.2) rotate(8deg);
+            transition: 0.3s;
+        }
+
+        .contact-card:hover {
+            box-shadow:
+                0 0 20px #6366f1,
+                0 0 40px #8b5cf6;
+        }
+    </style>
+</head>
+<!-- AI Chatbot -->
+
+
+
+<body>
+    <!-- AI Chatbot -->
+    <script>
+        function toggleChat() {
+            const chat = document.getElementById("chatbot-box");
+            if (chat) {
+                chat.style.display = chat.style.display === "none" ? "block" : "none";
+            }
+        }
+
+        function sendMessage() {
+            let input = document.getElementById("chat-input").value;
+            let chatBody = document.getElementById("chat-body");
+
+            if (!input.trim()) return;
+
+            let userMsg = `<p><strong>You:</strong> ${input}</p>`;
+            let botMsg = `<p><strong>Bot:</strong> I am Botla Vali's AI assistant 🚀</p>`;
+
+            chatBody.innerHTML += userMsg + botMsg;
+            document.getElementById("chat-input").value = "";
+        }
+    </script>
+
+    <div id="chatbot-box"
+        style="display:none; position:fixed; bottom:80px; right:20px; width:300px; background:#111; color:#fff; padding:15px; border-radius:15px;">
+        <div id="chat-body" style="height:200px; overflow:auto;"></div>
+        <input id="chat-input" type="text" class="form-control mt-2" placeholder="Ask something...">
+        <button onclick="sendMessage()" class="btn btn-primary mt-2 w-100">Send</button>
+    </div>
+
+    <button onclick="toggleChat()"
+        style="position:fixed; bottom:20px; right:20px; padding:15px; border-radius:50%; background:#6366f1; color:#fff;">
+        💬
+    </button>
+
+    <!-- SCROLL INDICATOR -->
+    <div class="scroll-indicator"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-rocket me-2"></i>Botla Vali
+            </a>
+            <button class="navbar-toggler border-0 p-0" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <i class="fas fa-bars text-white fs-3"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home"><i class="fas fa-home me-1"></i>Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about"><i class="fas fa-user me-1"></i>About</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#skills"><i class="fas fa-cogs me-1"></i>Skills</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#projects"><i
+                                class="fas fa-project-diagram me-1"></i>Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact"><i
+                                class="fas fa-envelope me-1"></i>Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero" data-aos="fade-up">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 hero-content">
+                    <h1 data-aos="fade-up" data-aos-delay="100">Hi, I'm <span>Botla Vali</span></h1>
+                    <p class="hero-subtitle lead" data-aos="fade-up" data-aos-delay="200">
+                        🚀 Full-Stack Web Developer | React.js & Node.js Expert<br>
+                        Building scalable, responsive web applications with modern technologies
+                    </p>
+                    <div data-aos="fade-up" data-aos-delay="300">
+                        <a href="#projects" class="btn-neon btn-primary-neon btn-lg me-3 mb-3">
+                            <i class="fas fa-eye me-2"></i>View Projects
+                        </a>
+                        <a href="#contact" class="btn-neon btn-secondary-neon btn-lg mb-3">
+                            <i class="fas fa-message me-2"></i>Contact Me
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center">
+                    <div class="profile-container" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="col-lg-5 text-center">
+                            <div class="profile-container" data-aos="zoom-in" data-aos-delay="400">
+                                <div class="profile-card-3d">
+                                    <div class="profile-face">
+
+                                        <img src="valiphoto.jpg" alt="Botla Vali" class="profile-img-3d img-fluid">
+
+                                        <h3 class="text-white fw-bold mt-3">Botla Vali</h3>
+                                        <p class="text-white-50">Full Stack Developer</p>
+
+                                        <div class="mt-3">
+                                            <span class="badge bg-primary px-3 py-2 me-2">📞 9381798437</span>
+                                            <span class="badge bg-success px-3 py-2">Live</span>
+                                        </div>
+
+                                        <!-- Resume Button -->
+                                        <a href="resume vali.pdf" download class="btn btn-primary mt-3">
+                                            <i class="fas fa-download me-2"></i>Download Resume
+                                        </a>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title text-center mb-5" data-aos="fade-down">About Me</h2>
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="position-relative">
+                        <img src="valiphoto.jpg" alt="Botla Vali" class="img-fluid rounded-5 shadow-5"
+                            style="height: 500px; object-fit: cover; border: 8px solid rgba(99,102,241,0.3);">
+                        <div class="position-absolute top-0 end-0 p-3 bg-primary rounded-circle shadow-lg"
+                            style="width: 60px; height: 60px;">
+                            <i class="fas fa-crown text-white fs-5"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="card border-0 bg-transparent shadow-none">
+                        <div class="card-body p-0">
+                            <h3 class="mb-4 fw-bold"
+                                style="background: var(--primary-glow); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                                Full-Stack Developer</h3>
+                            <p class="lead mb-4 text-white-50">Full-Stack Web Developer specializing in React.js and
+                                Node.js with hands-on experience building scalable and responsive web applications.</p>
+
+                            <div class="row g-4 mb-5">
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center p-3 bg-glass rounded-4">
+                                        <i class="fas fa-envelope text-primary fs-3 me-3"></i>
+                                        <div>
+                                            <strong class="d-block text-white">Email</strong>
+                                            <a href="mailto:botlavali6420@gmail.com"
+                                                class="text-white-50 text-decoration-none">botlavali6420@gmail.com</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center p-3 bg-glass rounded-4">
+                                        <i class="fas fa-phone text-success fs-3 me-3"></i>
+                                        <div>
+                                            <strong class="d-block text-white">Phone</strong>
+                                            <span class="text-white-50">9381798437</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-5">
+                                <h5 class="mb-3 text-white">🎓 Education</h5>
+                                <div class="card border-0 bg-glass shadow-lg">
+                                    <div class="card-body">
+                                        <h6 class="card-title mb-2 text-white fw-bold">Acharya Nagarjuna University</h6>
+                                        <p class="card-text mb-2 text-white-50">Bachelor of Science in Computer Science
+                                        </p>
+                                        <small class="badge bg-gradient text-white">2021 – 2025 | CGPA: 8.26</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-5 bg-dark-transparent" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-down">Technical Skills</h2>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="skill-card h-100">
+                        <div class="skill-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h4 class="text-white fw-bold mb-3">Frontend</h4>
+                        <p class="text-white-50 mb-0">HTML5, CSS3, JavaScript, React.js</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="skill-card h-100">
+                        <div class="skill-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h4 class="text-white fw-bold mb-3">Backend</h4>
+                        <p class="text-white-50 mb-0">Node.js, Express.js</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="skill-card h-100">
+                        <div class="skill-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h4 class="text-white fw-bold mb-3">Database</h4>
+                        <p class="text-white-50 mb-0">MongoDB, SQL</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="skill-card h-100">
+                        <div class="skill-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h4 class="text-white fw-bold mb-3">Tools</h4>
+                        <p class="text-white-50 mb-0">Git, GitHub, VS Code</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-5" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-down">Featured Projects</h2>
+            <div class="row g-4 projects-grid">
+                <div class="col-lg-4 col-md-6" data-aos="flip-left" data-aos-delay="100">
+                    <div class="project-card-3d h-100">
+                        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&h=250&fit=crop"
+                            class="card-img-top project-img-3d" alt="E-Commerce">
+                        <div class="project-overlay">
+                            <div class="text-center text-white p-4">
+                                <h3 class="mb-3">E-Commerce Platform</h3>
+                                <p class="mb-4">25% faster load times</p>
+                                <a href="#" class="btn btn-light btn-lg">Live Demo</a>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold" style="color: #6366f1;">E-Commerce Platform</h5>
+                            <p class="card-text text-muted">Full-stack platform with secure authentication & optimized
+                                performance.</p>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <span class="badge bg-primary">React.js</span>
+                                <span class="badge bg-success">Node.js</span>
+                                <span class="badge bg-info">MongoDB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="flip-left" data-aos-delay="200">
+                    <div class="project-card-3d h-100">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=250&fit=crop"
+                            class="card-img-top project-img-3d" alt="Portfolio">
+                        <div class="project-overlay">
+                            <div class="text-center text-white p-4">
+                                <h3 class="mb-3">Personal Portfolio</h3>
+                                <p class="mb-4">Netlify Deployment</p>
+                                <a href="#" class="btn btn-light btn-lg">View Code</a>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold" style="color: #6366f1;">Personal Portfolio</h5>
+                            <p class="card-text text-muted">Modern responsive portfolio with continuous deployment.</p>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <span class="badge bg-warning">HTML/CSS</span>
+                                <span class="badge bg-primary">JavaScript</span>
+                                <span class="badge bg-success">Netlify</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="flip-left" data-aos-delay="300">
+                    <div class="project-card-3d h-100">
+                        <img src="https://images.unsplash.com/photo-1517433456452-f9633a875f6f?w=400&h=250&fit=crop"
+                            class="card-img-top project-img-3d" alt="Academic Projects">
+                        <div class="project-overlay">
+                            <div class="text-center text-white p-4">
+                                <h3 class="mb-3">Academic Projects</h3>
+                                <p class="mb-4">REST APIs Integration</p>
+                                <a href="#" class="btn btn-light btn-lg">Demo</a>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold" style="color: #6366f1;">Academic Projects</h5>
+                            <p class="card-text text-muted">Full-stack applications with frontend-backend integration.
+                            </p>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <span class="badge bg-primary">React.js</span>
+                                <span class="badge bg-success">Node.js</span>
+                                <span class="badge bg-secondary">REST APIs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Hobbies -->
+    <section class="py-5 bg-dark-transparent" data-aos="fade-up">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h3 class="section-title mb-5" style="font-size: 2.5rem;">Experience</h3>
+                    <div class="card border-0 bg-glass shadow-xl p-4 mb-4" data-aos="zoom-in">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-primary rounded-circle p-3 me-4">
+                                    <i class="fas fa-briefcase text-white fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-white mb-1">Full-Stack Developer</h5>
+                                    <p class="text-white-50 mb-0">(Academic Projects) 2024-2025</p>
+                                </div>
+                            </div>
+                            <ul class="text-white-50 ps-4 mb-0">
+                                <li>Developed multiple web applications using modern JS technologies</li>
+                                <li>Applied best practices in debugging & performance optimization</li>
+                                <li>Git/GitHub for version control & collaborative development</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <h3 class="section-title mb-5" style="font-size: 2.5rem;">Hobbies</h3>
+                    <div class="row g-4">
+                        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                            <div class="contact-card h-100 text-center">
+                                <div class="contact-icon">
+                                    <i class="fas fa-volleyball-ball"></i>
+                                </div>
+                                <h5 class="text-white mb-0">Volleyball</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                            <div class="contact-card h-100 text-center">
+                                <div class="contact-icon">
+                                    <i class="fas fa-palette"></i>
+                                </div>
+                                <h5 class="text-white mb-0">Creative Design</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                            <div class="contact-card h-100 text-center">
+                                <div class="contact-icon">
+                                    <i class="fas fa-film"></i>
+                                </div>
+                                <h5 class="text-white mb-0">Movies</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5" style="background: var(--dark-gradient);" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title text-center mb-5" style="color: #fff;" data-aos="fade-down">Get In Touch</h2>
+            <div class="row justify-content-center">
+                <div class="contact-card card-3d">
+                    <div class="row g-4 text-center">
+
+                        <div class="col-md-3">
+                            <a href="mailto:botlavali6420@gmail.com" class="contact-card h-100 text-decoration-none">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <h4 class="text-white mb-2">Email Me</h4>
+                                <p class="text-white-50 mb-0">botlavali6420@gmail.com</p>
+                            </a>
+                        </div>
+
+                        <div class="col-md-3">
+                            <a href="tel:+919381798437" class="contact-card h-100 text-decoration-none">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <h4 class="text-white mb-2">Call Me</h4>
+                                <p class="text-white-50 mb-0">9381798437</p>
+                            </a>
+                        </div>
+
+                        <div class="col-md-3">
+                            <a href="https://www.linkedin.com/in/botla-vali-a2a6a8293/"
+                                class="contact-card card-3d float-3d h-100 text-decoration-none" target="_blank">
+                                <div class="contact-icon">
+                                    <i class="fab fa-linkedin"></i>
+                                </div>
+                                <h4 class="text-white mb-2">LinkedIn</h4>
+                                <p class="text-white-50 mb-0">Connect</p>
+                            </a>
+                        </div>
+
+                        <div class="col-md-3">
+                            <a href="https://github.com/botlavali" class="contact-card h-100 text-decoration-none"
+                                target="_blank">
+                                <div class="contact-icon">
+                                    <i class="fab fa-github"></i>
+                                </div>
+                                <h4 class="text-white mb-2">GitHub</h4>
+                                <p class="text-white-50 mb-0">View My Code</p>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1200,
+            once: true,
+            easing: 'ease-out-cubic'
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Scroll indicator
+            const scrollIndicator = document.querySelector('.scroll-indicator');
+            const scrollPercent = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+            scrollIndicator.style.width = scrollPercent + '%';
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        // Mouse parallax for hero
+        const hero = document.querySelector('.hero');
+
+        if (hero) {
+            hero.addEventListener('mousemove', (e) => {
+                const rect = hero.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const rotateX = (y - rect.height / 2) / 10;
+                const rotateY = (rect.width / 2 - x) / 10;
+
+                hero.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            hero.addEventListener('mouseleave', () => {
+                hero.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            });
+        }
+
+        document.querySelector('.hero').addEventListener('mouseleave', () => {
+            document.querySelector('.hero').style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+
+        // Typing effect
+
+        const heroTitle = document.querySelector('.hero-content h1 span');
+
+        if (heroTitle) {
+            const text = heroTitle.textContent;
+            heroTitle.textContent = '';
+            let i = 0;
+
+            function typeWriter() {
+                if (i < text.length) {
+                    heroTitle.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 120);
+                }
+            }
+
+            setTimeout(typeWriter, 1000);
+        }
+    </script>
+
+    <style>
+        .bg-glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .bg-dark-transparent {
+            background: rgba(15, 15, 35, 0.7);
+        }
+
+        .shadow-xl {
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .shadow-5 {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .text-white-50 {
+            color: rgba(255, 255, 255, 0.5) !important;
+        }
+
+        .bg-primary-neon {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+        }
+    </style>
+</body>
+
+</html>
